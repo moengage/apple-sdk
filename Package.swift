@@ -32,6 +32,10 @@ extension Collection where Element == Target.Dependency {
         dependencies.append(dependency)
         return dependencies
     }
+
+    static func additional(dependencies: [Target.Dependency]) -> [Target.Dependency] {
+        return Self.default + dependencies
+    }
 }
 
 let products: [MoEngagePackageProduct] = [
@@ -66,10 +70,17 @@ let products: [MoEngagePackageProduct] = [
         ]
     ),
     .init(
+        name: "MoEngageCampaignsUIKit",
+        targets: [
+            .binaryTarget(name: "MoEngageCampaignsUIKit", url: "", checksum: ""),
+            .target(name: "MoEngageCampaignsUIKitSPM", dependencies: .default),
+        ]
+    ),
+    .init(
         name: "MoEngageInApps",
         targets: [
             .binaryTarget(name: "MoEngageInApps", url: "https://github.com/moengage/apple-sdk/releases/download/11.05.0/MoEngageInApps.xcframework.zip", checksum: "4888beb34e79b9e4ba5ade012f124bca91eb34796b2ee073f1fe8fe1d60760a2"),
-            .target(name: "MoEngageInAppSPM", dependencies: .additional(dependency: "MoEngageTriggerEvaluator")),
+            .target(name: "MoEngageInAppSPM", dependencies: .additional(dependencies: ["MoEngageTriggerEvaluator", "MoEngageCampaignsUIKit"])),
         ]
     ),
     .init(
